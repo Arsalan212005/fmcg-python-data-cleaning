@@ -1,0 +1,15 @@
+import pandas as pd
+import numpy as np
+df = pd.read_csv("fmcg_sales_3years_1M_rows.csv")
+print(df.describe())
+df = df.drop_duplicates()
+df['temperature'] = df['temperature'].fillna(df['temperature'].mean())
+df['units_sold'] = df['units_sold'].fillna(df['units_sold'].median())
+df['units_sold'] = df['units_sold'].astype(int)
+df['net_sales'] = df['net_sales'].fillna(df['net_sales'].median())
+df['date'] = pd.to_datetime(df['date'], errors = "coerce")
+df['discount_pct'] = df['discount_pct'].fillna(0.0)
+df.to_csv("fmcg_cleaned_data.csv", index = False)
+cleaned_df = pd.read_csv("fmcg_cleaned_data.csv", parse_dates = ['date'])
+print(cleaned_df.shape)
+print(cleaned_df.isnull().sum())
